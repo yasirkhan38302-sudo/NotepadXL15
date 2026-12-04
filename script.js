@@ -60,14 +60,10 @@ async function sendEmailNotification(data) {
 // =====================================
 
 window.addEventListener("load", () => {
-
   setTimeout(() => {
-
     $("loader").classList.add("hidden");
     $("loginScreen").classList.remove("hidden");
-
   }, 1400);
-
 });
 
 // =====================================
@@ -75,7 +71,6 @@ window.addEventListener("load", () => {
 // =====================================
 
 $("loginForm").addEventListener("submit", async (event) => {
-
   event.preventDefault();
 
   const enteredPassword = $("password").value;
@@ -83,7 +78,6 @@ $("loginForm").addEventListener("submit", async (event) => {
   if (enteredPassword === PASSWORD) {
 
     $("loginError").textContent = "";
-
     isLoggedIn = true;
 
     $("loginScreen").classList.add("hidden");
@@ -93,9 +87,9 @@ $("loginForm").addEventListener("submit", async (event) => {
 
     $("saveStatus").textContent = "Welcome to Notepad XL15";
 
-    // Login notification
     await sendEmailNotification({
-      action: "login"
+      action: "login",
+      time: new Date().toISOString()
     });
 
   } else {
@@ -104,9 +98,7 @@ $("loginForm").addEventListener("submit", async (event) => {
       "Incorrect password. Try again.";
 
     $("password").value = "";
-
   }
-
 });
 
 // =====================================
@@ -127,7 +119,6 @@ $("logoutBtn").addEventListener("click", () => {
   editingId = null;
 
   $("saveStatus").textContent = "Ready";
-
 });
 
 // =====================================
@@ -142,16 +133,12 @@ $("saveBtn").addEventListener("click", async () => {
   const content = $("noteContent").value.trim();
 
   if (!title && !content) {
-
-    $("saveStatus").textContent =
-      "Write something first";
-
+    $("saveStatus").textContent = "Write something first";
     return;
   }
 
   const now = new Date().toISOString();
-
-  let savedNote;
+  let savedNote = null;
 
   if (editingId !== null) {
 
@@ -165,9 +152,12 @@ $("saveBtn").addEventListener("click", async () => {
       savedNote.content = content;
       savedNote.updatedAt = now;
 
+    } else {
+      editingId = null;
     }
+  }
 
-  } else {
+  if (editingId === null) {
 
     savedNote = {
       id: Date.now().toString(),
@@ -178,7 +168,6 @@ $("saveBtn").addEventListener("click", async () => {
     };
 
     notes.unshift(savedNote);
-
   }
 
   try {
@@ -188,11 +177,12 @@ $("saveBtn").addEventListener("click", async () => {
       JSON.stringify(notes)
     );
 
-    // Save note details before clearing editor
+    // Complete note details for email
     const emailData = {
       action: "save",
       title: savedNote.title,
-      content: savedNote.content
+      content: savedNote.content,
+      time: savedNote.updatedAt
     };
 
     editingId = null;
@@ -205,21 +195,17 @@ $("saveBtn").addEventListener("click", async () => {
 
     renderNotes();
 
-    // Send notification
-    await sendEmailNotification(emailData);
+    const emailSent = await sendEmailNotification(emailData);
 
-    $("saveStatus").textContent =
-      "Saved locally ✓ Email request sent";
+    $("saveStatus").textContent = emailSent
+      ? "Saved locally ✓ Email request sent"
+      : "Saved locally ✓ Email request failed";
 
   } catch (error) {
 
-    $("saveStatus").textContent =
-      "Unable to save note";
-
+    $("saveStatus").textContent = "Unable to save note";
     console.error(error);
-
   }
-
 });
 
 // =====================================
@@ -229,21 +215,17 @@ $("saveBtn").addEventListener("click", async () => {
 function renderNotes() {
 
   const container = $("notesList");
-
   container.innerHTML = "";
 
   if (notes.length === 0) {
-
     container.innerHTML =
       '<p style="color:#888;font-size:13px;">No notes saved yet.</p>';
-
     return;
   }
 
   notes.forEach(note => {
 
     const item = document.createElement("div");
-
     item.className = "note-item";
 
     const title = document.createElement("h4");
@@ -253,14 +235,11 @@ function renderNotes() {
     content.textContent = note.content;
 
     const date = document.createElement("small");
-
     date.style.color = "#999";
-
     date.textContent =
       new Date(note.updatedAt).toLocaleString();
 
     const editButton = document.createElement("button");
-
     editButton.textContent = "Edit";
 
     editButton.addEventListener("click", () => {
@@ -268,7 +247,6 @@ function renderNotes() {
     });
 
     const deleteButton = document.createElement("button");
-
     deleteButton.textContent = "Delete";
     deleteButton.className = "delete-btn";
 
@@ -284,11 +262,8 @@ function renderNotes() {
     );
 
     item.append(editButton, deleteButton);
-
     container.appendChild(item);
-
   });
-
 }
 
 // =====================================
@@ -310,14 +285,12 @@ function editNote(id) {
   $("noteTitle").value = note.title;
   $("noteContent").value = note.content;
 
-  $("saveStatus").textContent =
-    "Editing note";
+  $("saveStatus").textContent = "Editing note";
 
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
-
 }
 
 // =====================================
@@ -344,24 +317,18 @@ function deleteNote(id) {
     );
 
     if (editingId === id) {
-
       editingId = null;
-
       $("noteTitle").value = "";
       $("noteContent").value = "";
-
     }
 
     renderNotes();
 
-    $("saveStatus").textContent =
-      "Note deleted";
+    $("saveStatus").textContent = "Note deleted";
 
   } catch (error) {
 
-    $("saveStatus").textContent =
-      "Unable to delete note";
-
+    $("saveStatus").textContent = "Unable to delete note";
+    console.error(error);
   }
-
 }
