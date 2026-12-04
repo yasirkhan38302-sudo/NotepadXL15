@@ -1,0 +1,316 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --white: #ffffff;
+  --background: #f7f8fa;
+  --black: #202124;
+  --gray: #777777;
+  --border: #e8e8e8;
+  --accent: #222222;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--black);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOADING SCREEN */
+
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity .4s ease;
+}
+
+.loader-logo,
+.logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  background: #202124;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.loader-screen h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.loader-screen p {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.loading-bar {
+  width: 160px;
+  height: 4px;
+  background: #eeeeee;
+  border-radius: 20px;
+  margin-top: 25px;
+  overflow: hidden;
+}
+
+.loading-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #222222;
+  border-radius: 20px;
+  animation: loading 1.3s infinite ease-in-out;
+}
+
+@keyframes loading {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(400%); }
+}
+
+/* MAIN SCREENS */
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px 16px;
+}
+
+#loginScreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  background: white;
+  padding: 35px 25px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,.04);
+}
+
+.logo {
+  margin: 0 auto 18px;
+}
+
+.login-card h1 {
+  font-size: 25px;
+}
+
+.subtitle {
+  color: var(--gray);
+  font-size: 14px;
+  margin: 9px 0 30px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  border-radius: 11px;
+  padding: 15px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--black);
+  transition: border .2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #888888;
+  background: white;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: var(--accent);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#loginForm button {
+  width: 100%;
+  margin-top: 17px;
+}
+
+.error {
+  color: #d93025;
+  font-size: 12px;
+  text-align: left;
+  margin-top: 8px;
+}
+
+/* NOTEPAD */
+
+#appScreen {
+  max-width: 850px;
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h2 {
+  font-size: 22px;
+}
+
+.topbar p {
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 5px;
+}
+
+.logout-btn {
+  background: white;
+  color: #333;
+  border: 1px solid var(--border);
+}
+
+.editor {
+  background: white;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  margin-top: 25px;
+}
+
+#noteTitle {
+  font-size: 20px;
+  font-weight: bold;
+  background: white;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 2px;
+}
+
+#noteContent {
+  margin-top: 15px;
+  min-height: 220px;
+  resize: vertical;
+  background: white;
+  border: none;
+  padding: 12px 2px;
+  line-height: 1.7;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  gap: 10px;
+}
+
+#saveStatus {
+  color: var(--gray);
+  font-size: 12px;
+}
+
+.notes-section {
+  margin-top: 30px;
+}
+
+.notes-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.note-item {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 13px;
+  margin-bottom: 10px;
+}
+
+.note-item h4 {
+  margin-bottom: 7px;
+}
+
+.note-item p {
+  color: var(--gray);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-item button {
+  margin-top: 12px;
+  margin-right: 7px;
+  padding: 9px 13px;
+  font-size: 12px;
+}
+
+.delete-btn {
+  background: #f1f1f1;
+  color: #333;
+}
+
+footer {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  padding: 30px 0;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+
+  .editor {
+    padding: 15px;
+  }
+
+  .topbar h2 {
+    font-size: 19px;
+  }
+}
