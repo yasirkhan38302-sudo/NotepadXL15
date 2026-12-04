@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Notepad XL15</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loader" class="loader-screen">
+    <div class="loader-logo">N</div>
+    <h2>Notepad XL15</h2>
+    <p>Preparing your workspace...</p>
+    <div class="loading-bar"><span></span></div>
+  </div>
+
+  <main id="loginScreen" class="screen hidden">
+    <div class="login-card">
+      <div class="logo">N</div>
+      <h1>Notepad XL15</h1>
+      <p class="subtitle">Your personal notebook</p>
+
+      <form id="loginForm">
+        <label for="password">Enter Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+        <p id="loginError" class="error"></p>
+        <button type="submit">Unlock Notepad</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="appScreen" class="screen hidden">
+    <header class="topbar">
+      <div>
+        <h2>Notepad XL15</h2>
+        <p>Your personal notes</p>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Lock</button>
+    </header>
+
+    <section class="editor">
+      <input
+        type="text"
+        id="noteTitle"
+        placeholder="Note title..."
+        maxlength="100"
+      >
+
+      <textarea
+        id="noteContent"
+        placeholder="Start writing your note here..."
+      ></textarea>
+
+      <div class="editor-footer">
+        <span id="saveStatus">Ready</span>
+        <button id="saveBtn">Save Note</button>
+      </div>
+    </section>
+
+    <section class="notes-section">
+      <h3>Saved Notes</h3>
+      <div id="notesList"></div>
+    </section>
+
+    <footer>
+      <p>Notepad XL15 · Simple & Organized</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
